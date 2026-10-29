@@ -101,7 +101,9 @@ void CvsLogJob::parseOutput(const QString& jobOutput, QList<QVariant>& events)
 #else
             item.setDate(QDateTime::fromString(date, Qt::ISODate));
             item.setAuthor(match_date.captured(2));
-        } else if (match_sep.hasMatch()) {
+        } else if (match_sep.hasMatch() &&
+                    match_sep.capturedStart() == 0 &&
+                    match_sep.capturedLength() == s.length()) {
 #endif
             if (firstSeperatorReached) {
 
